@@ -1,12 +1,20 @@
-# balintdanyi.com: smooth-animation test copy
+# balintdanyi.com: test copy
 
-A copy of `danyimedia/balintdanyi` (taken at commit `96c0954`, "529: creative director") with nine animation fixes built in. It exists so the fixes can be tried at their own address without touching the live site.
+The testing ground for balintdanyi.com. Changes to the site are built and tried here first, at their own address, and go to the live repo `danyimedia/balintdanyi` only once they have been checked.
+
+Test address: https://danyimedia.github.io/balintdanyi-test/
 
 Nothing here is connected to balintdanyi.com: the `CNAME` file is removed and the page is marked `noindex`.
 
-## What is different from the live site
+## How it is used
 
-Each fix is its own commit, so any one of them can be ported on its own. All changes are in `index.html`.
+- One change per commit, with a short tag in the commit title (for example `SMOOTH-3`), so any single change can be ported or left out on its own.
+- This file lists what is under test and what has already gone live.
+- Before a new round of tests, bring the copy up to date with the live repo so the two only differ by what is being tested.
+
+## Under test now: animation smoothness (SMOOTH-1 to SMOOTH-9)
+
+Based on the live repo at commit `96c0954` ("529: creative director"). Not yet ported to the live site. All changes are in `index.html`.
 
 1. **Logo ink is baked, not scanned.** The six case logos were measured pixel by pixel at run time (60 to 140 ms each, in the middle of the loader). Their ink boxes now sit in the `CASES` table as `ink:[x, y, w, h, W, H]`. A logo with no `ink`, or whose file size no longer matches `W` x `H`, is still measured at run time as before, but only once the loader has gone.
 2. **Blur is split from move and fade.** `ldWordIn` and `ldWordUp` used to animate `opacity`, `transform` and `filter: blur()` together, which forces the whole animation onto the main thread in Chromium. The blur now runs as its own animation (`ldWordInBlur`, `ldWordUpBlur`) with the same duration, curve and delay, so the look is unchanged and the move and fade stay on the compositor.
@@ -18,7 +26,11 @@ Each fix is its own commit, so any one of them can be ported on its own. All cha
 8. **Loader: the name starts once the six hero loops have shown a frame** (desktop only, at most 450 ms later). Their video decoders were starting in the same quarter second as the name.
 9. **About: a picture band comes back a few cards at a time, out of sight** (desktop). Turning a band on put all its cards on screen in one frame and Chrome froze for about a tenth of a second while it decoded them (the first VISION opening, and the INTRO band's return from fix 4). The band is now switched on a little early, under its slide or behind its closed slit, and eight cards are let through per frame. VISION's early start is off in Safari, where it was not measured.
 
-## Not ported
+## Never ported
 
 - The case stubs in `case/` redirect to `/`, which only works on the real domain. They are untouched and will not work at this copy's address.
 - The commit "test copy setup" (this file, the `noindex` tag, the removed `CNAME`) is for this copy only.
+
+## Already live
+
+Nothing yet.
